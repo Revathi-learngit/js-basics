@@ -22,7 +22,7 @@ console.log(real_another_array); // [1,2,3,4,5,6,7,6,7,4,5]
 
 console.log(Array.isArray("Hitesh")) //false
 console.log(Array.from("Hitesh")) //[ 'H', 'i', 't', 'e', 's', 'h' ] , Creates an array from an iterable object.
-console.log(Array.from({name: "hitesh"})) // []
+console.log(Array.from({name: "revathi"})) // []
 
 let score1 = 100
 let score2 = 200

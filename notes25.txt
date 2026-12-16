@@ -1,0 +1,125 @@
+✨1. What is Execution Context?**
+
+An Execution Context is the environment where JavaScript code is executed.
+
+⭐Types of Execution Context
+
+1. Global Execution Context (GEC): Created when JavaScript starts running.
+2. Function Execution Context (FEC): Created whenever a function is called.
+3. Eval Execution Context: Created when code runs using eval() (rarely used).
+
+🦋Important: Every JavaScript program starts with a Global Execution Context.
+
+In a browser's regular script, global 'this' refers to the window object.
+
+🌸2. Phases of Execution Context
+
+Every execution context has 2 phases.
+
+👉Phase 1: Memory Creation Phase
+JavaScript prepares memory before executing the code.
+- var variables are initially assigned "undefined".
+- Function declarations are stored completely in memory.
+- let and const are also registered but remain uninitialized.
+
+👉Phase 2: Code Execution Phase
+- JavaScript starts executing code line by line.
+- Variables receive their actual values.
+- Functions execute when called.
+- Every function call creates a new execution context.
+- When a function finishes, its context is removed from the call stack.
+
+🌷 Example
+
+let val1 = 10
+let val2 = 5
+
+function addNum(num1, num2){
+    let total = num1 + num2
+    return total
+}
+
+let result1 = addNum(val1, val2)
+let result2 = addNum(10,2)
+
+
+👉 Phase 1: Memory Creation
+val1 → undefined
+val2 → undefined
+addNum → Entire function stored in memory.
+result1 → undefined
+result2 → undefined
+
+👉 Phase 2: Code Execution
+val1 ← 10
+val2 ← 5
+addNum() is called.
+A new Function Execution Context(new variable environment + execution thread) is created.
+
+✨again phase 1 : memory creation
+val1 → undefined
+val2 → undefined
+total → undefined
+
+✨ then phase2 : code execution
+num1 ← 10
+num2 ← 5
+total ← 15
+
+total will be returned to GEC
+Then Function Execution Context is deleted
+result1 ← 15
+
+Second function call:
+A new Function Execution Context(new variable environment + execution thread) is created.
+
+✨again phase 1 : memory creation
+val1 → undefined
+val2 → undefined
+total → undefined
+
+✨then phase2 : code execution
+num1 ← 10
+num2 ← 2
+total ← 12
+
+total will be returned to GEC
+Then Function Execution Context is deleted
+result2 <-- 12
+
+🌺⁠ What is the Call Stack?
+The Call Stack manages the order in which JavaScript functions execute.
+
+It follows LIFO (Last In, First Out).
+
+Meaning:The last function added to the stack finishes first.
+
+Example
+function one() {
+    two();
+}
+
+function two() {
+    three();
+}
+
+function three() {
+    console.log("Hello Revathi");
+}
+
+one();
+
+⭐How does it work?
+
+Step 1: Global Execution Context is created.
+Step 2: one() is called and added to the stack.
+Step 3: one() calls two(), so two() is added.
+Step 4: two() calls three(), so three() is added.
+Step 5: three() prints "Hello Revathi".
+
+Now functions finish in reverse order:
+*three() finishes and is removed.
+*two() finishes and is removed.
+*one() finishes and is removed.
+
+Global Execution Context is removed when the script finishes.

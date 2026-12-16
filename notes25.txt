@@ -1,4 +1,4 @@
-✨1. What is Execution Context?**
+✨1. What is Execution Context?
 
 An Execution Context is the environment where JavaScript code is executed.
 

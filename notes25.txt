@@ -85,7 +85,7 @@ total ← 12
 
 total will be returned to GEC
 Then Function Execution Context is deleted
-result2 <-- 12
+result2 ← 12
 
 🌺⁠ What is the Call Stack?
 The Call Stack manages the order in which JavaScript functions execute.

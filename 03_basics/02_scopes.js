@@ -3,7 +3,7 @@ let a = 300
 if (true) {
     let a = 10
     const b = 20
-    // console.log("INNER: ", a);
+    // console.log("INNER: ", a); 🌹🪻 4-6 is block scope
     
 }
 
@@ -13,7 +13,7 @@ if (true) {
 // console.log(b);
 // console.log(c);
 
-
+// 🌸 two() can use one() variables but one() can use two() variable 🍨its like child can take parent ice cream but parent cant take childs icecream 🍭
 function one(){
     const username = "revathi"
 

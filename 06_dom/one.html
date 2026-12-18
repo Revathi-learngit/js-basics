@@ -1,0 +1,159 @@
+<!-- 31 -->
+<!-- 🍭 Document Object model 🍭-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>DOM Learning </title>
+    <style>
+        .bg-black{
+            background-color: grey;
+            color: white;
+        }
+</style>
+</head>
+<body class="bg-black">
+    <div> 
+        <h1 id="title" class="heading">DOM learning along with javaScript <span style="display: none;">test text</span></h1>
+        <h2>Next heading.</h2>
+        <h2>Another heading.</h2>
+        <h2>Test heading.</h2>
+        <p>Lorem ipsum dolor sit amet</p>
+
+        <ul>
+            <li class="list-item">one</li>
+            <li class="list-item">two</li>
+            <li class="list-item">three</li>
+            <li class="list-item">four</li>
+        </ul>
+
+    </div>
+</body>
+</html>
+
+<!-- try -> 
+console.log(document)	HTML tree 🌳	
+console.dir(document)	object with properties and methods 🧰
+
+☀️
+<a href="https://google.com" target="_blank">Open Google</a>
+a is the tag. 🏷️
+href and target are attributes. 🎀
+"https://google.com" and "_blank" are their values. 🎁
+Open Google are text node 💜 
+
+☀️
+document.getElementById('title')
+✨output -> <h1 id=​"title" class=​"heading" href=​"https:​/​/​google.com" style=​"background-color:​ blue;​">​DOM Learning along with JavaScript​</h1>​
+const htmlTittle = document.getElementById('title')
+htmlTittle
+✨output -> <h1 id=​"title" class=​"heading" href=​"https:​/​/​google.com" style=​"background-color:​ blue;​">​DOM Learning along with JavaScript​</h1>​
+htmlTittle.style.backgroundColor = 'blue'
+✨output -> 'blue'
+htmlTittle.innerHTML 👉shows the tags too. 🌳
+✨output -> 'DOM Learning along with JavaScript <span style="display: none;">Test text</span>'
+htmlTittle.innerText 👉skips the hidden text, because the user can't see it. 👀
+✨output -> 'DOM Learning along with JavaScript'
+htmlTittle.textContent 👉includes the hidden text, but no tags. 📝
+✨output -> 'DOM Learning along with JavaScript Test text'
+
+
+const myUl = document.querySelector('ul')
+✨output -> undefined
+myUl.querySelector('li')
+✨output -> <li class=​"list-item" style=​"background-color:​ orange;​ color:​ gray;​">​::marker​"one"</li>​
+const list = document.querySelectorAll('li')
+✨output -> undefined
+
+list.style.color = 'blue'
+🤖 VM2565:1 Uncaught TypeError: Cannot set properties of undefined (setting 'color')
+    at <anonymous>:1:18 🌞use index to access element in *NodeList*
+
+list[0].style.color = 'blue'
+✨output -> 'blue'
+list[3].style.backgroundColor = 'orange'
+✨output -> 'orange'
+list[2].style.backgroundColor = 'green'
+✨output -> 'green'
+list[1].style.color = 'blue'
+✨output -> 'blue'
+list.forEach( function (l){
+    l.style.backgroundColor = 'pink'
+}) -> make bg pink for all li elements. 🌸
+
+☀️
+
+🌹
+document.getElementsByClassName('list-item')
+✨output ->HTMLCollection(4) [li.list-item, li.list-item, li.list-item, li.list-item]
+0: li.list-item
+1: li.list-item
+2: li.list-item
+3: li.list-item
+length: 4
+[[Prototype]]: HTMLCollection
+const tempList = document.getElementsByClassName('list-item')
+✨output ->undefined
+tempList.forEach(function(li){
+    console.log(li)})
+✨output ->VM3264:1 Uncaught TypeError: tempList.forEach is not a function
+    at <anonymous>:1:10
+🍎 HTML Collection conversion(convert HTMLCollection to Array then you can use forEach and map)
+👇
+Array.from(tempList)
+(4) [li.list-item, li.list-item, li.list-item, li.list-item]
+0: li.list-item
+1: li.list-item
+2: li.list-item
+3: li.list-item
+length: 4
+[[Prototype]]: Array(0)
+🌹
+Then we used 
+map -> 
+arrList.map((item)=> {
+    item.style.color ='purple'
+})
+forEach ->
+arrList.forEach((item)=> {
+    item.style.backgroundColor ='orange'
+})
+☀️
+
+🦋 The Document Object Model (DOM) is a structured way for web browsers to represent and interact with HTML pages, treating every part of a page (like tags, text, and attributes) as objects.(It's how JavaScript “talks” to HTML.)
+The DOM is explained as a model that represents the structure of an HTML document as a tree of objects (head, body, p, img ). Every element, attribute, and text is considered a "node" in this tree
+
+Example HTML:
+    <html>
+    <body>
+        <h1>Hello</h1>
+        <p>Paragraph</p>
+    </body>
+    </html>
+
+Corresponding DOM Tree:
+
+    Document
+    └── html
+        └── body
+            ├── h1
+            │    └── "Hello"
+            └── p
+                └── "Paragraph"
+
+# Window and Document :-
+-The browser creates a window object that represents the browser tab or window.
+-window contains many properties and methods — one of them is document.
+-The document object represents the webpage and provides access to:
+    HTML elements.
+    Document structure.
+    Methods for DOM manipulation.
+
+    console.log(window.document); // Outputs the entire HTML document and methods for manipulation
+    console.log(document); //outputs entire document
+    console.dir(document); //Outputs the entire HTML document and methods for manipulation
+
+
+!! Collections like HTMLCollection or NodeList are used to handle groups of elements, but they differ from standard arrays.
+-->

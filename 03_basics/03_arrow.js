@@ -38,10 +38,13 @@ const user = {
 // const addTwo = (num1, num2) =>  num1 + num2
 
 // const addTwo = (num1, num2) => ( num1 + num2 )
+// Object to be returned inside () and return word is not needed. 
 
-const addTwo = (num1, num2) => ({username: "Revathi"})
-// Object to be returned inside () and return word is not needed if {} is used return word is needed
-//  to use implicit return, remove {} and return keyword
+const a = (num1, num2) => {
+  return { sum: num1 + num2 };
+};
+//🐣 if {}(that comes right after => ) then return word is needed
+//🫐  to use implicit return, remove {} and return keyword
 
 console.log(addTwo(3, 4))
 

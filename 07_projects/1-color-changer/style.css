@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 1px solid #bbb;
+  padding: 10px;
+  background: #f1f1f1;
+}
+
+nav a {
+  min-width: 200px;
+  border: 2px solid #999;
+  border-radius: 5px;
+  padding: 8px;
+  background: #ddd;
+  color: #111;
+  text-align: center;
+  text-decoration: none;
+}
+
+.canvas {
+  width: 80%;
+  margin: 100px auto;
+  text-align: center;
+}
+
+.button {
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  border: 2px solid #111;
+}
+
+#grey { background: grey; }
+#white { background: white; }
+#blue { background: blue; }
+#yellow { background: yellow; }

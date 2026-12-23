@@ -18,7 +18,7 @@ function one(){
     const username = "revathi"
 
     function two(){
-        const website = "youtube"
+        const website = "GIT"
         console.log(username);
     }
     // console.log(website);
@@ -32,7 +32,7 @@ function one(){
 if (true) {
     const username = "revathi"
     if (username === "revathi") {
-        const website = " youtube"
+        const website = " GIT"
         // console.log(username + website);
     }
     // console.log(website);

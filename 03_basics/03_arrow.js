@@ -18,18 +18,18 @@ const user = {
 // the global object inside the browser is called window object so when 
 // console.log(this) is executed in browser it returns window and in terminal it returns {}
 
-// function chai(){
+// function name(){
 //     let username = "Revathi"
 //     console.log(this.username);
 // } "this" cant be used inside a function !!
 
-// chai()
+// name()
 
-// const chai = function () {    ----->       const chai =  () => {    ----> arrow function
+// const name = function () {    ----->       const name =  () => {    ----> arrow function
 //     let username = "Revathi"                let username = "Revathi"
 //     console.log(this.username);             console.log(this.username);
 // }                                            }
-// chai()                                       chai()
+// name()                                       name()
 
 // const addTwo = (num1, num2) => {
 //     return num1 + num2

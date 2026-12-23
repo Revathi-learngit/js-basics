@@ -9,7 +9,7 @@
 //    ↓
 // named IIFE
 
-(function chai(){ 
+(function dbCall(){ 
     console.log(`DB CONNECTED`);
 })();   // use ; to write 2 IIFE
 //    |

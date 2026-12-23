@@ -8,8 +8,8 @@ const mySym = Symbol("key1")
 
 
 const JsUser = {
-    name: "Hitesh",
-    "full name": "Hitesh Choudhary",
+    name: "Revathi",
+    "full name": "Revathi V",
     [mySym]: "mykey1",
     age: 18,
     location: "Jaipur",

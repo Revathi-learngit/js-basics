@@ -12,15 +12,16 @@ let previousGuesses = [];
 let numberOfGuesses = 1;
 let playGame = true;
 
-submit.addEventListener('click', function (event) {
-  event.preventDefault();
-  if (playGame) {
-    validateGuess(parseInt(userInput.value));
-  }
-});
+if (playGame) {
+  submit.addEventListener('click', function (e) {
+    e.preventDefault();
+    const guess = parseInt(userInput.value);
+    validateGuess(guess);
+  })
+}
 
 function validateGuess(guess) {
-  if (Number.isNaN(guess)) {
+  if (isNaN(guess)) {
     alert('Please enter a valid number');
   } else if (guess < 1) {
     alert('Please enter a number greater than 1');
@@ -29,7 +30,7 @@ function validateGuess(guess) {
   } else {
     previousGuesses.push(guess);
 
-    if (numberOfGuesses === 10) {
+    if (numberOfGuesses === 11) {
       displayGuess(guess);
       displayMessage(`Game over. Random number was ${randomNumber}`);
       endGame();
@@ -70,8 +71,12 @@ function endGame() {
   p.style.cursor = 'pointer';
   startOver.appendChild(p);
   playGame = false;
+  newGame();
+}
 
-  document.querySelector('#newGame').addEventListener('click', function () {
+function newGame() {
+  const newGameButton = document.querySelector('#newGame');
+  newGameButton.addEventListener('click', function () {
     randomNumber = parseInt(Math.random() * 100 + 1);
     previousGuesses = [];
     numberOfGuesses = 1;

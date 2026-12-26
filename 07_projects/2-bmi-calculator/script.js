@@ -6,11 +6,13 @@ form.addEventListener('submit', function (event) {
   const weight = parseInt(document.querySelector('#weight').value);
   const results = document.querySelector('#results');
 
-  if (Number.isNaN(height) || height <= 0) {
+  if (height === ''|| height <= 0 || isNaN(height)) {
     results.innerHTML = `Please give a valid height: ${height}`;
-  } else if (Number.isNaN(weight) || weight <= 0) {
+  }
+  else if (weight === '' || weight <= 0 || isNaN(weight)) {
     results.innerHTML = `Please give a valid weight: ${weight}`;
-  } else {
+  } 
+  else {
     const bmi = (weight / ((height * height) / 10000)).toFixed(2);
     let category = '';
 

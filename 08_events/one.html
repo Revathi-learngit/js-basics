@@ -1,0 +1,73 @@
+<!--36-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Html events</title>
+</head>
+<body style="background-color: #414141; color: aliceblue;">
+    <h2>Amazing image</h2>
+    <div >
+        <ul id="images">
+            <li><img width="200px" id="photoshop" src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="photoshop"></li>
+            <li><img width="200px" id="japan" src="https://images.pexels.com/photos/3532553/pexels-photo-3532553.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="river" src="https://images.pexels.com/photos/3532551/pexels-photo-3532551.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="owl" src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="" ></li>
+            <li><img width="200px" id="prayer" src="https://images.pexels.com/photos/2522671/pexels-photo-2522671.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+   </div>
+</body>
+<script>
+        document.getElementById('owl').addEventListener('click', function(){
+            alert('You clicked on the owl image!');
+        }, false);
+        //   👆 this 3rd parameter is optionanl, some applications may require it to be true or false and it should be given, but in most cases it is not needed.
+    
+    
+    // TODO 
+    // t
+    // ype, timestamp, defaultPrevented
+    // target, toElement, srcElement, currentTarget,
+    // clientX, clientY, screenX, screenY
+    // altkey, ctrlkey, shiftkey, keyCode
+
+    // document.getElementById('images').addEventListener('click', function(e){
+    //     console.log("clicked inside the ul");
+    // }, false)
+
+    // document.getElementById('owl').addEventListener('click', function(e){
+    //     console.log("owl clicked");
+    //     e.stopPropagation() -> this will stop the event from bubbling up to the parent elements, so the click event on the ul will not be triggered.
+    // }, false)
+    
+    // document.getElementById('google').addEventListener('click',function(e){
+    //     e.preventDefault(); -> this will prevent the default action of the event, which is to navigate to the href of the anchor tag.
+    //     e.stopPropagation()
+    //     console.log("google clicked");
+    // }, false)
+   
+    // 28:00
+    document.querySelector('#images').addEventListener('click', function(e){
+        console.log(e.target.tagName); // print tag name of  clicked element
+        if (e.target.tagName === 'IMG') { // check if  clicked element is an image
+            console.log(e.target.id);
+            let removeIt = e.target.parentNode // get  parent li of clicked image
+            removeIt.remove() // remove  parent li from ul
+        }
+    
+        
+    })
+    
+    //removeIt.parentNode.removeChild(removeIt)
+</script>
+</html>
+<!--
+ Event propagation has two phases: 
+Capturing ⬇️: the event travels from window down towards the target. 🌸if given true🌸
+⬇️ window → document → html → body → div → ul → li
+
+Bubbling ⬆️: it travels back up to window. 🌸 this is default behavior even is false is not given🌸
+⬆️ li → ul → div → body → html → document → window
+   -->

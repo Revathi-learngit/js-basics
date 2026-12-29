@@ -1,0 +1,30 @@
+<!--38-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Time out page</h1>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    const timeFn = function(){
+        console.log("Time out");
+    }
+    setTimeout(timeFn, 2000);
+
+    const changeText = function(){
+        document.querySelector('h1').innerHTML = "Edit time frame";
+    }
+    const changeTest = setTimeout(changeText, 2000);
+
+    document.querySelector('#stop').addEventListener('click', function(){
+        clearTimeout(changeTest)
+        console.log("STOPPED")
+    })
+
+</script>
+</html>

@@ -123,3 +123,14 @@ Now functions finish in reverse order:
 *one() finishes and is removed.
 
 Global Execution Context is removed when the script finishes.
+
+<-- 37 -->
+🌼 Async 🌼
+ - JS is synchronous, single threaded language
+  - how it executes -> Execution context - execute one line of code at a time
+
+Blocking code -> block flow of program -> reaad file sync
+Non-Blocking code -> doesnt block execution -> read file Async
+
+🧸 JS engine is made up of Memory heap and Call stack
+ 
